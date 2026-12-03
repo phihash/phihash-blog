@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI - phihash</title>
+    <link rel="stylesheet" href="nav.css" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --line: light-dark(#e7e5e4, #2a2a2a);
+        --muted: light-dark(#78716c, #a8a29e);
+        --surface: light-dark(#fff, #1a1a1a);
+        --tint: light-dark(#f5f5f4, #222);
+      }
+      body {
+        max-width: 52rem;
+        margin: 0 auto;
+        padding: 3rem 1.25rem 5rem;
+        font-family: system-ui, sans-serif;
+        line-height: 1.7;
+        background: light-dark(#fafaf9, #111);
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+      }
+      h2 {
+        margin: 3rem 0 0.25rem;
+        font-size: 1.25rem;
+      }
+      h2 + .lead {
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+      }
+      .box {
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--surface);
+        overflow: hidden;
+      }
+      .box h3,
+      .box summary {
+        margin: 0;
+        padding: 0.9rem 1.25rem 0.5rem;
+        font-size: 1rem;
+      }
+      details.box {
+        margin-bottom: 0.75rem;
+      }
+      .box summary {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-bottom: 0.9rem;
+        font-weight: bold;
+        cursor: pointer;
+        list-style: none;
+      }
+      .box summary::-webkit-details-marker {
+        display: none;
+      }
+      .box summary::after {
+        content: "›";
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 1.4rem;
+        line-height: 1;
+        transition: transform 0.15s;
+      }
+      .box[open] summary::after {
+        transform: rotate(90deg);
+      }
+      .count {
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: normal;
+      }
+      .goal {
+        margin: 0 1.25rem 0.5rem;
+        padding: 0.6rem 0.85rem;
+        border-radius: 0.6rem;
+        background: var(--tint);
+        font-size: 0.875rem;
+      }
+      .goal b {
+        margin-right: 0.4rem;
+      }
+      .check {
+        margin: 0;
+        padding: 0 0.5rem;
+        list-style: none;
+      }
+      .check li + li {
+        border-top: 1px solid var(--line);
+      }
+      .check label {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+        padding: 0.6rem 0.75rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+      }
+      .check label:hover {
+        background: var(--tint);
+      }
+      .check input {
+        flex: none;
+        width: 1.1rem;
+        height: 1.1rem;
+        margin: 0.3rem 0 0;
+        accent-color: light-dark(#1c1917, #e7e5e4);
+      }
+      .check input:checked + span {
+        color: var(--muted);
+        text-decoration: line-through;
+      }
+      .note {
+        margin: 0.25rem 0 0;
+        padding: 0.75rem 1.25rem 1rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .note p {
+        margin: 0;
+      }
+      .note p + p {
+        margin-top: 0.4rem;
+      }
+      .box > .check:last-child {
+        padding-bottom: 0.5rem;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.2em;
+      }
+      .why {
+        display: inline-block;
+        margin-top: 0.4rem;
+        padding: 0.1rem 0.6rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 0.8rem;
+      }
+      .why:hover {
+        background: var(--tint);
+      }
+      dl.box {
+        margin: 0;
+        padding: 0.25rem 1.25rem;
+      }
+      dl.box dt {
+        padding-top: 0.9rem;
+        font-weight: bold;
+        scroll-margin-top: 1rem;
+      }
+      dl.box dd {
+        margin: 0;
+        padding-bottom: 0.9rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      dl.box dd:not(:last-child) {
+        border-bottom: 1px solid var(--line);
+      }
+      dt:target {
+        color: light-dark(#b45309, #fbbf24);
+      }
+      .rows .row {
+        display: grid;
+        grid-template-columns: 9rem 1fr;
+      }
+      .rows .row + .row {
+        border-top: 1px solid var(--line);
+      }
+      .rows .row h3 {
+        padding: 1rem 1.25rem;
+        background: var(--tint);
+      }
+      .rows .check {
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+      .rows .note {
+        margin: 0;
+        padding-top: 0.5rem;
+        padding-bottom: 0.85rem;
+        border-top: none;
+      }
+      @media (max-width: 40rem) {
+        .rows .row {
+          grid-template-columns: 1fr;
+        }
+        .rows .row h3 {
+          padding: 0.6rem 1.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <input type="checkbox" id="nav" class="nav-toggle" />
+    <label for="nav" class="nav-open" aria-label="メニュー">☰</label>
+    <label for="nav" class="nav-backdrop"></label>
+    <nav class="drawer">
+      <a class="home" href="index.html">phihash</a>
+      <a href="dev.html">🛠️ 個人開発</a>
+      <a href="stack.html">🧰 道具箱</a>
+      <a href="tips.html">💡 小ネタ</a>
+      <a href="ui.html" aria-current="page">🎨 UI</a>
+      <a href="think.html">✍️ 考える</a>
+      <a href="tsundoku.html">📚 積読</a>
+      <a href="devenv.html">💻 開発環境</a>
+      <a href="career.html">💼 キャリア</a>
+      <a href="drill.html">🏋️ ドリル</a>
+      <a href="qa.html">❓ 一問一答</a>
+    </nav>
+    <h1>UI</h1>
+    <p class="lead">アプリを作るときに「これできてるかな」と確かめるリスト。画面ごとに総論と各論を見て、最後に流れを通しで見る。</p>
+
+    <h2>総論</h2>
+    <p class="lead">どの画面でも問うこと。迷ったら「その部品がない画面でも問えるか？」で分ける。</p>
+    <div class="box rows">
+      <section class="row">
+        <h3>優先度</h3>
+        <div>
+          <ul class="check">
+            <li><label><input type="checkbox" /><span>情報に優先度をつけているか（全部を同列にしていないか）</span></label></li>
+            <li><label><input type="checkbox" /><span>優先度の高い情報を、視覚的にアピールしているか</span></label></li>
+            <li><label><input type="checkbox" /><span>ユーザーは何を優先して知りたいかを考えたか</span></label></li>
+          </ul>
+        </div>
+      </section>
+      <section class="row">
+        <h3>まとまり</h3>
+        <div>
+          <ul class="check">
+            <li><label><input type="checkbox" /><span>項目のただの羅列になっていないか。グループ化されているか</span></label></li>
+          </ul>
+          <div class="note">
+            <p><a class="why" href="#miller">なぜ → ミラーの法則</a></p>
+          </div>
+        </div>
+      </section>
+      <section class="row">
+        <h3>認識させる</h3>
+        <div>
+          <ul class="check">
+            <li><label><input type="checkbox" /><span>覚えさせず、見て分かるようにしているか</span></label></li>
+            <li><label><input type="checkbox" /><span>重要な UI は常に表示されているか</span></label></li>
+          </ul>
+          <div class="note">
+            <p><a class="why" href="#recognition">なぜ → 想起より認識</a></p>
+          </div>
+        </div>
+      </section>
+      <section class="row">
+        <h3>色</h3>
+        <div>
+          <ul class="check">
+            <li><label><input type="checkbox" /><span>情報の区別を色だけに頼っていないか</span></label></li>
+          </ul>
+          <div class="note">
+            <p>赤と緑、青と紫などは区別しにくい。</p>
+          </div>
+        </div>
+      </section>
+      <section class="row">
+        <h3>手間</h3>
+        <div>
+          <ul class="check">
+            <li><label><input type="checkbox" /><span>操作の手間が増えていないか</span></label></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <h2>各論</h2>
+    <p class="lead">その部品が画面にあるときだけ開く。</p>
+    <details class="box">
+      <summary>一覧・並び <span class="count">6 項目</span></summary>
+      <p class="goal"><b>目的</b>一覧がどういう集まりか（関連や傾向）を知りたい／膨大な一覧から目的のものを見つけたい</p>
+      <ul class="check">
+        <li><label><input type="checkbox" /><span>並び順を変更できるか</span></label></li>
+        <li><label><input type="checkbox" /><span>絞り込みできるか</span></label></li>
+        <li><label><input type="checkbox" /><span>すべてのデータか（絞り込み中か）が分かるか</span></label></li>
+        <li><label><input type="checkbox" /><span>どういう順番で並んでいるかが分かるか</span></label></li>
+        <li><label><input type="checkbox" /><span>デフォルトの並びは、ユーザーが選ぶ可能性が高いもの（最大公約数）か</span></label></li>
+        <li><label><input type="checkbox" /><span>データ総数は必要か</span></label></li>
+      </ul>
+      <div class="note">
+        <p>これらがあると、全部表示されているか・傾向・何の集まりかが分かり、目的のデータにたどり着きやすい。</p>
+        <p>総数は、見たユーザーがどう行動できるかで考える。タスク管理なら件数から 1 日の動きを見積もれる。「5 分で読めます」、未読数、通知数も同じ類。</p>
+        <p>例外：画面が小さいときは「絞り込み中」であることだけ伝え、詳しい条件は別画面にする。</p>
+      </div>
+    </details>
+    <details class="box">
+      <summary>アイコン <span class="count">3 項目</span></summary>
+      <p class="goal"><b>目的</b>テキストの補助として使う。CTA の補助にもなる（テキストだけより良い）</p>
+      <ul class="check">
+        <li><label><input type="checkbox" /><span>何の機能か、意味が通じやすいアイコンか</span></label></li>
+        <li><label><input type="checkbox" /><span>5 秒ルールで他の人の反応を見たか</span></label></li>
+        <li><label><input type="checkbox" /><span>テキストの左側に置いているか（シェブロンは別）</span></label></li>
+      </ul>
+      <div class="note">
+        <p>書類・資料・原稿のように、いくつもの意味に取れるアイコンもある。だから基本はテキストの補助と考える。</p>
+        <p>左に置くのは、左から右に読むので、感覚（アイコン）→ 意味（テキスト）の順になるから。<br /><a class="why" href="#lr">なぜ → 左と右の意味</a></p>
+      </div>
+    </details>
+    <details class="box">
+      <summary>フォーム・登録 <span class="count">5 項目</span></summary>
+      <p class="goal"><b>目的</b>分かりやすく、スムーズに、ストレスなく登録してもらう</p>
+      <ul class="check">
+        <li><label><input type="checkbox" /><span>必須項目は別に書くか、アスタリスクをつけているか</span></label></li>
+        <li><label><input type="checkbox" /><span>入力の手間を減らせているか</span></label></li>
+        <li><label><input type="checkbox" /><span>自動入力を活かせる項目か。活かせるなら適用しているか</span></label></li>
+        <li><label><input type="checkbox" /><span>入力を適切に制限できているか（かなだけ・英字だけ・数字だけなら、それに合った入力欄にする）</span></label></li>
+        <li><label><input type="checkbox" /><span>入力内容に対して、入力欄のサイズは適切か</span></label></li>
+      </ul>
+      <div class="note">
+        <p>自動入力は打ち間違いを防ぎ、修正の手間も減らせる。</p>
+        <p>入力欄が大きすぎると「入力内容が合ってない？」と不安になる。小さすぎると見切れて読みづらい。</p>
+      </div>
+    </details>
+    <details class="box">
+      <summary>モーダル・ハーフモーダル <span class="count">1 項目</span></summary>
+      <ul class="check">
+        <li><label><input type="checkbox" /><span>元の画面を見せたままにしたいか、複数の情報を同時に見たいか（それならハーフモーダル）</span></label></li>
+      </ul>
+    </details>
+    <details class="box">
+      <summary>スマホの配置 <span class="count">1 項目</span></summary>
+      <ul class="check">
+        <li><label><input type="checkbox" /><span>重要なもの・よく使うものは下部に固定しているか</span></label></li>
+      </ul>
+      <div class="note">
+        <p>情報の重要度と利用頻度で決める。</p>
+      </div>
+    </details>
+
+    <h2>流れ</h2>
+    <p class="lead">画面をまたいで問うこと。最後に、ユーザーの流れに沿って通しで触りながら見る。</p>
+    <div class="box">
+      <ul class="check">
+        <li><label><input type="checkbox" /><span>戻り方が分かるか</span></label></li>
+        <li><label><input type="checkbox" /><span>画面が変わっても、言葉やボタンの位置がそろっているか</span></label></li>
+        <li><label><input type="checkbox" /><span>目的まで何画面かかるか（減らせないか）</span></label></li>
+      </ul>
+    </div>
+
+    <h2>原則・法則</h2>
+    <p class="lead">チェックの裏にある「なぜ」。</p>
+    <dl class="box">
+      <dt id="miller">ミラーの法則</dt>
+      <dd>人間が記憶できる範囲は、情報量そのものよりもチャンク（まとまり）の数に影響される。情報がまとまっていれば短期記憶を活かしやすい。</dd>
+      <dt id="recognition">想起より認識</dt>
+      <dd>思い出させるより、見て選べるようにする。</dd>
+      <dt id="lr">左と右の意味</dt>
+      <dd>左から右に読む文化圏では、左は古い・過去・戻る、右は新しい・未来・進む。</dd>
+    </dl>
+  </body>
+</html>
