@@ -119,6 +119,16 @@
         color: var(--muted);
         text-decoration: line-through;
       }
+      .try {
+        margin: 0.25rem 1.25rem 0.75rem;
+        padding: 0.55rem 0.85rem;
+        border-radius: 0.6rem;
+        background: light-dark(#fef3c7, #33290f);
+        font-size: 0.875rem;
+      }
+      .try b {
+        margin-right: 0.4rem;
+      }
       .note {
         margin: 0.25rem 0 0;
         padding: 0.75rem 1.25rem 1rem;
@@ -221,7 +231,42 @@
       <a href="qa.html">❓ 一問一答</a>
     </nav>
     <h1>UI</h1>
-    <p class="lead">アプリを作るときに「これできてるかな」と確かめるリスト。画面ごとに総論と各論を見て、最後に流れを通しで見る。</p>
+
+    <h2>前提</h2>
+    <p class="lead">画面を見る前に、アプリ全体で決めておくこと。総論や各論の判断はここを基準にする。</p>
+    <div class="box rows">
+      <section class="row">
+        <h3>ユーザー</h3>
+        <div>
+          <ul class="check">
+            <li><label><input type="checkbox" /><span>想定されるユーザーは誰か</span></label></li>
+          </ul>
+          <p class="try"><b>✍️ やってみよう</b>想定するユーザーを 1 人、具体的に描いてみる（名前、年齢、どんな場面で使うか）</p>
+          <div class="note">
+            <p>例：本屋で働く店員、10〜50代</p>
+          </div>
+        </div>
+      </section>
+      <section class="row">
+        <h3>ユースケース</h3>
+        <div>
+          <ul class="check">
+            <li><label><input type="checkbox" /><span>想定されるユースケースは何か</span></label></li>
+          </ul>
+        </div>
+      </section>
+      <section class="row">
+        <h3>利用端末</h3>
+        <div>
+          <ul class="check">
+            <li><label><input type="checkbox" /><span>想定される利用端末は何か</span></label></li>
+          </ul>
+          <div class="note">
+            <p>例：スマホのみ</p>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <h2>総論</h2>
     <p class="lead">どの画面でも問うこと。迷ったら「その部品がない画面でも問えるか？」で分ける。</p>
@@ -234,6 +279,7 @@
             <li><label><input type="checkbox" /><span>優先度の高い情報を、視覚的にアピールしているか</span></label></li>
             <li><label><input type="checkbox" /><span>ユーザーは何を優先して知りたいかを考えたか</span></label></li>
           </ul>
+          <p class="try"><b>✍️ やってみよう</b>その画面で重要だと思う情報を 3 つ挙げて、順位をつけてみる</p>
         </div>
       </section>
       <section class="row">
@@ -242,6 +288,7 @@
           <ul class="check">
             <li><label><input type="checkbox" /><span>項目のただの羅列になっていないか。グループ化されているか</span></label></li>
           </ul>
+          <p class="try"><b>✍️ やってみよう</b>画面の項目を全部書き出して、グループに分けてみる</p>
           <div class="note">
             <p><a class="why" href="#miller">なぜ → ミラーの法則</a></p>
           </div>
@@ -253,8 +300,11 @@
           <ul class="check">
             <li><label><input type="checkbox" /><span>覚えさせず、見て分かるようにしているか</span></label></li>
             <li><label><input type="checkbox" /><span>重要な UI は常に表示されているか</span></label></li>
+            <li><label><input type="checkbox" /><span>見切れているものは、見切れさせていいものか</span></label></li>
           </ul>
+          <p class="try"><b>✍️ やってみよう</b>初めて見る人のつもりで、何も思い出さずに操作できるか触ってみる</p>
           <div class="note">
+            <p>スクロールできることを示すために、あえて見切れさせるのは例外。重要な情報が見切れると、見るための操作が増えてストレスになる。見切れさせないことで、見間違いや見つけにくさも防げる。</p>
             <p><a class="why" href="#recognition">なぜ → 想起より認識</a></p>
           </div>
         </div>
@@ -265,8 +315,11 @@
           <ul class="check">
             <li><label><input type="checkbox" /><span>情報の区別を色だけに頼っていないか</span></label></li>
           </ul>
+          <p class="try"><b>✍️ やってみよう</b>画面をグレースケールにして見てみる</p>
           <div class="note">
-            <p>赤と緑、青と紫などは区別しにくい。</p>
+            <p>色だけでは区別がつかないユーザーがいる。赤と緑、青と紫などは特に区別しにくい。</p>
+            <p>グラフのラベルを色だけで分けるのも同じ。</p>
+            <p>例：テキストで書く、アスタリスクをつけて下に注意書きを添える。</p>
           </div>
         </div>
       </section>
@@ -307,13 +360,14 @@
         <li><label><input type="checkbox" /><span>5 秒ルールで他の人の反応を見たか</span></label></li>
         <li><label><input type="checkbox" /><span>テキストの左側に置いているか（シェブロンは別）</span></label></li>
       </ul>
+      <p class="try"><b>✍️ やってみよう</b>テキストを隠して、他の人にアイコンの意味を 5 秒で答えてもらう</p>
       <div class="note">
         <p>書類・資料・原稿のように、いくつもの意味に取れるアイコンもある。だから基本はテキストの補助と考える。</p>
         <p>左に置くのは、左から右に読むので、感覚（アイコン）→ 意味（テキスト）の順になるから。<br /><a class="why" href="#lr">なぜ → 左と右の意味</a></p>
       </div>
     </details>
     <details class="box">
-      <summary>フォーム・登録 <span class="count">5 項目</span></summary>
+      <summary>フォーム・登録 <span class="count">6 項目</span></summary>
       <p class="goal"><b>目的</b>分かりやすく、スムーズに、ストレスなく登録してもらう</p>
       <ul class="check">
         <li><label><input type="checkbox" /><span>必須項目は別に書くか、アスタリスクをつけているか</span></label></li>
@@ -321,10 +375,12 @@
         <li><label><input type="checkbox" /><span>自動入力を活かせる項目か。活かせるなら適用しているか</span></label></li>
         <li><label><input type="checkbox" /><span>入力を適切に制限できているか（かなだけ・英字だけ・数字だけなら、それに合った入力欄にする）</span></label></li>
         <li><label><input type="checkbox" /><span>入力内容に対して、入力欄のサイズは適切か</span></label></li>
+        <li><label><input type="checkbox" /><span>エラーの出し方を工夫しているか。エラーが頻発していないか</span></label></li>
       </ul>
       <div class="note">
         <p>自動入力は打ち間違いを防ぎ、修正の手間も減らせる。</p>
         <p>入力欄が大きすぎると「入力内容が合ってない？」と不安になる。小さすぎると見切れて読みづらい。</p>
+        <p>エラーが何度も出るとストレスになる。</p>
       </div>
     </details>
     <details class="box">
@@ -339,7 +395,7 @@
         <li><label><input type="checkbox" /><span>重要なもの・よく使うものは下部に固定しているか</span></label></li>
       </ul>
       <div class="note">
-        <p>情報の重要度と利用頻度で決める。</p>
+        <p>情報の重要度と利用頻度で決める。画面下部は指が届きやすく、操作しやすい。</p>
       </div>
     </details>
 
@@ -351,6 +407,7 @@
         <li><label><input type="checkbox" /><span>画面が変わっても、言葉やボタンの位置がそろっているか</span></label></li>
         <li><label><input type="checkbox" /><span>目的まで何画面かかるか（減らせないか）</span></label></li>
       </ul>
+      <p class="try"><b>✍️ やってみよう</b>目的の操作を、最初の画面からタップ数を数えながらやってみる</p>
     </div>
 
     <h2>原則・法則</h2>
