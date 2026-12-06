@@ -28,11 +28,50 @@
         margin: 0;
         color: var(--muted);
       }
-      h2 {
-        margin: 3rem 0 0.25rem;
-        font-size: 1.25rem;
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1.5rem 0;
       }
-      h2 + .lead {
+      .tabs button {
+        padding: 0.4rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: inherit;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .tabs button[aria-selected="true"] {
+        border-color: transparent;
+        background: light-dark(#1c1917, #e7e5e4);
+        color: light-dark(#fff, #111);
+      }
+      .tabs.pick button[aria-pressed="true"] {
+        border-color: transparent;
+        background: light-dark(#1c1917, #e7e5e4);
+        color: light-dark(#fff, #111);
+      }
+      .tabs.pick button[aria-pressed="true"]::before {
+        content: "✓ ";
+      }
+      h2.label {
+        margin: 1.5rem 0 0.5rem;
+        font-size: 1rem;
+      }
+      h2.label span,
+      .card h3 .count {
+        margin-left: 0.4rem;
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: normal;
+      }
+      .cards .card {
+        margin-top: 0.75rem;
+      }
+      .panel > .lead {
         margin-bottom: 1rem;
         font-size: 0.875rem;
       }
@@ -42,37 +81,10 @@
         background: var(--surface);
         overflow: hidden;
       }
-      .box h3,
-      .box summary {
+      .box h3 {
         margin: 0;
         padding: 0.9rem 1.25rem 0.5rem;
         font-size: 1rem;
-      }
-      details.box {
-        margin-bottom: 0.75rem;
-      }
-      .box summary {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding-bottom: 0.9rem;
-        font-weight: bold;
-        cursor: pointer;
-        list-style: none;
-      }
-      .box summary::-webkit-details-marker {
-        display: none;
-      }
-      .box summary::after {
-        content: "›";
-        margin-left: auto;
-        color: var(--muted);
-        font-size: 1.4rem;
-        line-height: 1;
-        transition: transform 0.15s;
-      }
-      .box[open] summary::after {
-        transform: rotate(90deg);
       }
       .count {
         color: var(--muted);
@@ -128,6 +140,20 @@
       }
       .try b {
         margin-right: 0.4rem;
+      }
+      .try textarea {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 4.5rem;
+        margin-top: 0.5rem;
+        padding: 0.5rem 0.65rem;
+        border: 1px solid light-dark(#fcd34d, #5c4a1a);
+        border-radius: 0.5rem;
+        background: var(--surface);
+        color: inherit;
+        font: inherit;
+        resize: vertical;
       }
       .note {
         margin: 0.25rem 0 0;
@@ -231,8 +257,13 @@
       <a href="qa.html">❓ 一問一答</a>
     </nav>
     <h1>UI</h1>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="tab-pre">前提</button>
+      <button role="tab" data-tab="tab-check">チェックリスト</button>
+      <button role="tab" data-tab="tab-rule">原則・法則</button>
+    </div>
 
-    <h2>前提</h2>
+    <section class="panel" id="tab-pre" role="tabpanel" aria-label="前提">
     <p class="lead">画面を見る前に、アプリ全体で決めておくこと。総論や各論の判断はここを基準にする。</p>
     <div class="box rows">
       <section class="row">
@@ -268,8 +299,12 @@
       </section>
     </div>
 
-    <h2>総論</h2>
-    <p class="lead">どの画面でも問うこと。迷ったら「その部品がない画面でも問えるか？」で分ける。</p>
+    </section>
+
+    <section class="panel" id="tab-check" role="tabpanel" aria-label="チェックリスト">
+    <p class="lead">作る画面にあるものを選ぶと、そのチェックリストが並ぶ。総論はいつも出る。</p>
+    <div class="tabs pick"></div>
+    <h2 class="label">総論 <span>どの画面でも問うこと</span></h2>
     <div class="box rows">
       <section class="row">
         <h3>優先度</h3>
@@ -331,12 +366,23 @@
           </ul>
         </div>
       </section>
+      <section class="row">
+        <h3>現在地</h3>
+        <div>
+          <ul class="check">
+            <li><label><input type="checkbox" /><span>いまどの画面にいるかが分かるか</span></label></li>
+          </ul>
+          <div class="note">
+            <p>現在地が分かると、目的にたどり着きやすい。</p>
+            <p>例：画面のタイトルを出す。階層が深いなら、パンくずリストで階層構造まで見せる。</p>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <h2>各論</h2>
-    <p class="lead">その部品が画面にあるときだけ開く。</p>
-    <details class="box">
-      <summary>一覧・並び <span class="count">6 項目</span></summary>
+    <div class="cards">
+    <div class="box card">
+      <h3>一覧・並び <span class="count">6 項目</span></h3>
       <p class="goal"><b>目的</b>一覧がどういう集まりか（関連や傾向）を知りたい／膨大な一覧から目的のものを見つけたい</p>
       <ul class="check">
         <li><label><input type="checkbox" /><span>並び順を変更できるか</span></label></li>
@@ -351,9 +397,9 @@
         <p>総数は、見たユーザーがどう行動できるかで考える。タスク管理なら件数から 1 日の動きを見積もれる。「5 分で読めます」、未読数、通知数も同じ類。</p>
         <p>例外：画面が小さいときは「絞り込み中」であることだけ伝え、詳しい条件は別画面にする。</p>
       </div>
-    </details>
-    <details class="box">
-      <summary>アイコン <span class="count">3 項目</span></summary>
+    </div>
+    <div class="box card">
+      <h3>アイコン <span class="count">3 項目</span></h3>
       <p class="goal"><b>目的</b>テキストの補助として使う。CTA の補助にもなる（テキストだけより良い）</p>
       <ul class="check">
         <li><label><input type="checkbox" /><span>何の機能か、意味が通じやすいアイコンか</span></label></li>
@@ -365,9 +411,9 @@
         <p>書類・資料・原稿のように、いくつもの意味に取れるアイコンもある。だから基本はテキストの補助と考える。</p>
         <p>左に置くのは、左から右に読むので、感覚（アイコン）→ 意味（テキスト）の順になるから。<br /><a class="why" href="#lr">なぜ → 左と右の意味</a></p>
       </div>
-    </details>
-    <details class="box">
-      <summary>フォーム・登録 <span class="count">6 項目</span></summary>
+    </div>
+    <div class="box card">
+      <h3>フォーム・登録 <span class="count">9 項目</span></h3>
       <p class="goal"><b>目的</b>分かりやすく、スムーズに、ストレスなく登録してもらう</p>
       <ul class="check">
         <li><label><input type="checkbox" /><span>必須項目は別に書くか、アスタリスクをつけているか</span></label></li>
@@ -375,33 +421,36 @@
         <li><label><input type="checkbox" /><span>自動入力を活かせる項目か。活かせるなら適用しているか</span></label></li>
         <li><label><input type="checkbox" /><span>入力を適切に制限できているか（かなだけ・英字だけ・数字だけなら、それに合った入力欄にする）</span></label></li>
         <li><label><input type="checkbox" /><span>入力内容に対して、入力欄のサイズは適切か</span></label></li>
+        <li><label><input type="checkbox" /><span>デフォルト値はメインユーザーに合わせているか（日本向けなのに、国の選択がアメリカから始まる、など）</span></label></li>
+        <li><label><input type="checkbox" /><span>ラジオボタンで、選択を取り消したい人が困らないか（「未回答」の選択肢を置く、ドロップダウンにする）</span></label></li>
+        <li><label><input type="checkbox" /><span>チェックボックスを最初からオンにするか、オフにするか。その意図を説明できるか</span></label></li>
         <li><label><input type="checkbox" /><span>エラーの出し方を工夫しているか。エラーが頻発していないか</span></label></li>
       </ul>
       <div class="note">
         <p>自動入力は打ち間違いを防ぎ、修正の手間も減らせる。</p>
         <p>入力欄が大きすぎると「入力内容が合ってない？」と不安になる。小さすぎると見切れて読みづらい。</p>
         <p>エラーが何度も出るとストレスになる。</p>
+        <p>ラジオボタンは、一度選ぶと何も選んでいない最初の状態に戻せない。任意の項目で「やっぱり答えたくない」となったときの逃げ道がない。</p>
+        <p>最初からオンのチェックボックス（メルマガ受信など）は、ユーザーが何もしなくても同意したことになる。個人開発か会社か、プロジェクトによって判断は変わるが、自動で同意を取っているという意識は持つ。</p>
       </div>
-    </details>
-    <details class="box">
-      <summary>モーダル・ハーフモーダル <span class="count">1 項目</span></summary>
+    </div>
+    <div class="box card">
+      <h3>モーダル・ハーフモーダル <span class="count">1 項目</span></h3>
       <ul class="check">
         <li><label><input type="checkbox" /><span>元の画面を見せたままにしたいか、複数の情報を同時に見たいか（それならハーフモーダル）</span></label></li>
       </ul>
-    </details>
-    <details class="box">
-      <summary>スマホの配置 <span class="count">1 項目</span></summary>
+    </div>
+    <div class="box card">
+      <h3>スマホの配置 <span class="count">1 項目</span></h3>
       <ul class="check">
         <li><label><input type="checkbox" /><span>重要なもの・よく使うものは下部に固定しているか</span></label></li>
       </ul>
       <div class="note">
         <p>情報の重要度と利用頻度で決める。画面下部は指が届きやすく、操作しやすい。</p>
       </div>
-    </details>
-
-    <h2>流れ</h2>
-    <p class="lead">画面をまたいで問うこと。最後に、ユーザーの流れに沿って通しで触りながら見る。</p>
-    <div class="box">
+    </div>
+    <div class="box card">
+      <h3>流れ <span class="count">画面をまたいで、通しで触りながら見る</span></h3>
       <ul class="check">
         <li><label><input type="checkbox" /><span>戻り方が分かるか</span></label></li>
         <li><label><input type="checkbox" /><span>画面が変わっても、言葉やボタンの位置がそろっているか</span></label></li>
@@ -409,8 +458,11 @@
       </ul>
       <p class="try"><b>✍️ やってみよう</b>目的の操作を、最初の画面からタップ数を数えながらやってみる</p>
     </div>
+    </div>
 
-    <h2>原則・法則</h2>
+    </section>
+
+    <section class="panel" id="tab-rule" role="tabpanel" aria-label="原則・法則">
     <p class="lead">チェックの裏にある「なぜ」。</p>
     <dl class="box">
       <dt id="miller">ミラーの法則</dt>
@@ -420,5 +472,64 @@
       <dt id="lr">左と右の意味</dt>
       <dd>左から右に読む文化圏では、左は古い・過去・戻る、右は新しい・未来・進む。</dd>
     </dl>
+    </section>
+    <script>
+      const store = {
+        get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+        set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+      };
+      const tabs = [...document.querySelectorAll("[role=tab]")];
+      const show = (id) => {
+        for (const t of tabs) {
+          const on = t.dataset.tab === id;
+          t.setAttribute("aria-selected", on);
+          document.getElementById(t.dataset.tab).hidden = !on;
+        }
+        store.set("ui-tab", id);
+      };
+      for (const t of tabs) t.onclick = () => show(t.dataset.tab);
+      // 原則へのリンクなど、隠れたパネル内のアンカーはそのタブを開いてから飛ぶ
+      const jump = () => {
+        const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        const p = el?.closest(".panel");
+        if (!p) return false;
+        show(p.id);
+        el.scrollIntoView();
+        return true;
+      };
+      addEventListener("hashchange", jump);
+      jump() || show(document.getElementById(store.get("ui-tab")) ? store.get("ui-tab") : tabs[0].dataset.tab);
+
+      // 作る画面にあるものを複数選ぶと、そのチェックリストが総論の下に並ぶ
+      const cards = [...document.querySelectorAll(".cards > .card")];
+      const picked = new Set(JSON.parse(store.get("ui-picked") || "[]"));
+      const pickBar = document.querySelector(".tabs.pick");
+      for (const c of cards) {
+        const name = c.querySelector("h3").firstChild.textContent.trim();
+        const b = document.createElement("button");
+        b.textContent = name;
+        const sync = () => {
+          b.setAttribute("aria-pressed", picked.has(name));
+          c.hidden = !picked.has(name);
+        };
+        b.onclick = () => {
+          picked.has(name) ? picked.delete(name) : picked.add(name);
+          store.set("ui-picked", JSON.stringify([...picked]));
+          sync();
+        };
+        sync();
+        pickBar.append(b);
+      }
+
+      // やってみようのメモはこのブラウザに保存する
+      for (const p of document.querySelectorAll(".try")) {
+        const key = "ui-try:" + p.textContent;
+        const ta = document.createElement("textarea");
+        ta.placeholder = "メモ（このブラウザに保存）";
+        ta.value = store.get(key) || "";
+        ta.oninput = () => store.set(key, ta.value);
+        p.append(ta);
+      }
+    </script>
   </body>
 </html>
