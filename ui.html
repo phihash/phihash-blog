@@ -349,12 +349,14 @@
         <div>
           <ul class="check">
             <li><label><input type="checkbox" /><span>情報の区別を色だけに頼っていないか</span></label></li>
+            <li><label><input type="checkbox" /><span>文字色と背景色のコントラスト比は十分か</span></label></li>
           </ul>
           <p class="try"><b>✍️ やってみよう</b>画面をグレースケールにして見てみる</p>
           <div class="note">
             <p>色だけでは区別がつかないユーザーがいる。赤と緑、青と紫などは特に区別しにくい。</p>
             <p>グラフのラベルを色だけで分けるのも同じ。</p>
             <p>例：テキストで書く、アスタリスクをつけて下に注意書きを添える。</p>
+            <p>文字と背景の色の差が小さいと読みづらい。WCAG（1.4.3）では、本文は 4.5:1 以上、大きい文字（18pt 以上、または太字 14pt 以上）は 3:1 以上のコントラスト比が求められる。</p>
           </div>
         </div>
       </section>
@@ -407,6 +409,16 @@
         <p>カード：不均一な情報をきれいに整理しやすい。レスポンシブにも向く。ただしコンテンツの主張がやや強い。読み応えのあるコンテンツ向き。</p>
         <p>リスト：ザッピングするように次々見るものに向く（X のような SNS など）。</p>
         <p>テーブル：各項目を比較するのに向く。</p>
+      </div>
+    </div>
+    <div class="box card">
+      <h3>ボタン <span class="count">2 項目</span></h3>
+      <ul class="check">
+        <li><label><input type="checkbox" /><span>押したら何が起きるか、ラベルから想像できるか（「OK」「続ける」で止まっていないか）</span></label></li>
+        <li><label><input type="checkbox" /><span>何に対して何をするかが、動詞で表されているか</span></label></li>
+      </ul>
+      <div class="note">
+        <p>例：「OK」→「下書きを保存する」、「続ける」→「支払いに進む」。</p>
       </div>
     </div>
     <div class="box card">
