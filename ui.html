@@ -141,7 +141,8 @@
       .try b {
         margin-right: 0.4rem;
       }
-      .try textarea {
+      .try textarea,
+      .field {
         display: block;
         box-sizing: border-box;
         width: 100%;
@@ -154,6 +155,78 @@
         color: inherit;
         font: inherit;
         resize: vertical;
+      }
+      .q {
+        padding: 0.9rem 1.25rem 0;
+      }
+      .q label {
+        display: block;
+        font-size: 0.95rem;
+      }
+      .q .field {
+        margin-bottom: 0.25rem;
+        border-color: var(--line);
+      }
+      .q .field + label {
+        margin-top: 0.9rem;
+      }
+      .q .note {
+        padding: 0.4rem 0 0.9rem;
+      }
+      input.field {
+        min-height: 0;
+        resize: none;
+      }
+      .carry {
+        margin-bottom: 1rem;
+        padding: 0.75rem 1.25rem;
+        font-size: 0.875rem;
+      }
+      .carry b {
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+      .carry dl {
+        display: grid;
+        grid-template-columns: 6rem 1fr;
+        gap: 0.2rem 0.75rem;
+        margin: 0;
+      }
+      .carry dt {
+        color: var(--muted);
+      }
+      .carry dd {
+        margin: 0;
+        white-space: pre-wrap;
+      }
+      .carry dd.empty {
+        color: var(--muted);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+      .carry .actions {
+        margin-top: 0.5rem;
+      }
+      .actions button {
+        padding: 0.5rem 1.1rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: inherit;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .actions button.next {
+        margin-left: auto;
+        border-color: transparent;
+        background: light-dark(#1c1917, #e7e5e4);
+        color: light-dark(#fff, #111);
       }
       .note {
         margin: 0.25rem 0 0;
@@ -259,12 +332,13 @@
     <h1>UI</h1>
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="tab-pre">前提</button>
-      <button role="tab" data-tab="tab-check">チェックリスト</button>
+      <button role="tab" data-tab="tab-plan">画面案</button>
+      <button role="tab" data-tab="tab-check">見直す</button>
       <button role="tab" data-tab="tab-rule">原則・法則</button>
     </div>
 
     <section class="panel" id="tab-pre" role="tabpanel" aria-label="前提">
-    <p class="lead">画面を見る前に、アプリ全体で決めておくこと。総論や各論の判断はここを基準にする。</p>
+    <p class="lead">画面を考える前に、アプリ全体で決めておくこと。画面案も見直しも、ここを基準にする。</p>
     <div class="box rows">
       <section class="row">
         <h3>ユーザー</h3>
@@ -272,18 +346,22 @@
           <ul class="check">
             <li><label><input type="checkbox" /><span>想定されるユーザーは誰か</span></label></li>
           </ul>
-          <p class="try"><b>✍️ やってみよう</b>想定するユーザーを 1 人、具体的に描いてみる（名前、年齢、どんな場面で使うか）</p>
+          <p class="try" data-key="pre-user" data-old="✍️ やってみよう想定するユーザーを 1 人、具体的に描いてみる（名前、年齢、どんな場面で使うか）"><b>✍️ やってみよう</b>想定するユーザーを 1 人、具体的に描いてみる（名前、年齢、仕事や暮らし）</p>
           <div class="note">
             <p>例：本屋で働く店員、10〜50代</p>
           </div>
         </div>
       </section>
       <section class="row">
-        <h3>ユースケース</h3>
+        <h3>利用場面</h3>
         <div>
           <ul class="check">
-            <li><label><input type="checkbox" /><span>想定されるユースケースは何か</span></label></li>
+            <li><label><input type="checkbox" /><span>想定される利用場面（ユースケース）は何か</span></label></li>
           </ul>
+          <p class="try" data-key="pre-case"><b>✍️ やってみよう</b>いつ・どこで・何のために使うかを、1 文で書いてみる</p>
+          <div class="note">
+            <p>例：店頭でお客さんに聞かれた本の在庫を、その場で調べる</p>
+          </div>
         </div>
       </section>
       <section class="row">
@@ -292,17 +370,100 @@
           <ul class="check">
             <li><label><input type="checkbox" /><span>想定される利用端末は何か</span></label></li>
           </ul>
+          <p class="try" data-key="pre-device"><b>✍️ やってみよう</b>使う端末と、使うときの持ち方や環境を書いてみる</p>
           <div class="note">
-            <p>例：スマホのみ</p>
+            <p>例：スマホのみ。本を片手に持ったまま操作する</p>
           </div>
         </div>
       </section>
     </div>
-
+    <div class="actions">
+      <button class="next" data-go="tab-plan">画面案を作る →</button>
+    </div>
     </section>
 
-    <section class="panel" id="tab-check" role="tabpanel" aria-label="チェックリスト">
-    <p class="lead">作る画面にあるものを選ぶと、そのチェックリストが並ぶ。総論はいつも出る。</p>
+    <section class="panel" id="tab-plan" role="tabpanel" aria-label="画面案">
+    <p class="lead">前提をもとに、1 画面ずつ考える。書いたことは「見直す」で使う。</p>
+    <div class="box carry">
+      <b>前提</b>
+      <dl>
+        <dt>ユーザー</dt><dd data-from="pre-user"></dd>
+        <dt>利用場面</dt><dd data-from="pre-case"></dd>
+        <dt>利用端末</dt><dd data-from="pre-device"></dd>
+      </dl>
+    </div>
+    <div class="box rows">
+      <section class="row">
+        <h3>画面</h3>
+        <div class="q">
+          <label for="plan-screen">どの画面を考える？</label>
+          <input class="field" id="plan-screen" data-key="plan-screen" />
+          <div class="note">
+            <p>例：在庫を調べる画面</p>
+          </div>
+        </div>
+      </section>
+      <section class="row">
+        <h3>1. 目的</h3>
+        <div class="q">
+          <label for="plan-goal">その場面で、ユーザーは何ができれば目的を達成できる？</label>
+          <textarea class="field" id="plan-goal" data-key="plan-goal"></textarea>
+          <div class="note">
+            <p>例：聞かれた本がどの棚にあるか（なければ取り寄せできるか）を、お客さんを待たせずに答えられる</p>
+          </div>
+        </div>
+      </section>
+      <section class="row">
+        <h3>2. 情報と操作</h3>
+        <div class="q">
+          <label for="plan-items">そのために必要な情報と操作は何？</label>
+          <textarea class="field" id="plan-items" data-key="plan-items"></textarea>
+          <div class="note">
+            <p>例：情報は書名・著者・在庫数・棚の場所・取り寄せ日数。操作は書名や著者で検索する、取り寄せを頼む</p>
+          </div>
+          <label for="plan-first">最初に見せたいものはどれ？</label>
+          <textarea class="field" id="plan-first" data-key="plan-first"></textarea>
+          <div class="note">
+            <p>例：棚の場所と在庫数。お客さんへの答えそのものだから</p>
+          </div>
+        </div>
+      </section>
+      <section class="row">
+        <h3>3. 配置</h3>
+        <div class="q">
+          <label for="plan-layout">それをどう配置する？</label>
+          <textarea class="field" id="plan-layout" data-key="plan-layout"></textarea>
+          <div class="note">
+            <p>例：検索欄を画面下部に固定する。結果は 1 件ずつ、棚の場所と在庫数を大きく出し、取り寄せボタンはその下に置く</p>
+          </div>
+          <label for="plan-why">その配置案を選んだ理由は？</label>
+          <textarea class="field" id="plan-why" data-key="plan-why"></textarea>
+          <div class="note">
+            <p>例：本を片手に持ったままなので、指が届く下部で検索したい。答えに必要な棚の場所を、探さずに目に入る位置に置きたい</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="actions">
+      <button data-go="tab-pre">← 前提を見る</button>
+      <button class="next" data-go="tab-check">この画面案を見直す →</button>
+    </div>
+    </section>
+
+    <section class="panel" id="tab-check" role="tabpanel" aria-label="見直す">
+    <p class="lead">画面案をチェックリストで見直す。画面にあるものを選ぶと、そのチェックリストが並ぶ。総論はいつも出る。</p>
+    <div class="box carry">
+      <b>見直す画面案</b>
+      <dl>
+        <dt>画面</dt><dd data-from="plan-screen"></dd>
+        <dt>目的</dt><dd data-from="plan-goal"></dd>
+        <dt>最初に見せる</dt><dd data-from="plan-first"></dd>
+        <dt>配置</dt><dd data-from="plan-layout"></dd>
+      </dl>
+      <div class="actions">
+        <button data-go="tab-plan">← 画面案を直す</button>
+      </div>
+    </div>
     <div class="tabs pick"></div>
     <h2 class="label">総論 <span>どの画面でも問うこと</span></h2>
     <div class="box rows">
@@ -530,7 +691,19 @@
           document.getElementById(t.dataset.tab).hidden = !on;
         }
         store.set("ui-tab", id);
+        // 前提や画面案で書いたことを、引き継ぎ欄に映す
+        for (const dd of document.querySelectorAll("[data-from]")) {
+          const v = (store.get("ui-field:" + dd.dataset.from) || "").trim();
+          dd.textContent = v || "未記入";
+          dd.classList.toggle("empty", !v);
+        }
       };
+      for (const b of document.querySelectorAll("[data-go]")) {
+        b.onclick = () => {
+          show(b.dataset.go);
+          scrollTo(0, 0);
+        };
+      }
       for (const t of tabs) t.onclick = () => show(t.dataset.tab);
       // 原則へのリンクなど、隠れたパネル内のアンカーはそのタブを開いてから飛ぶ
       const jump = () => {
@@ -565,14 +738,20 @@
         pickBar.append(b);
       }
 
-      // やってみようのメモはこのブラウザに保存する
+      // やってみようのメモと画面案はこのブラウザに保存する
+      // data-key つきのメモは画面案に引き継ぐので、決まったキーで保存する（data-old は以前のキー）
       for (const p of document.querySelectorAll(".try")) {
-        const key = "ui-try:" + p.textContent;
         const ta = document.createElement("textarea");
         ta.placeholder = "メモ（このブラウザに保存）";
-        ta.value = store.get(key) || "";
+        const key = p.dataset.key ? "ui-field:" + p.dataset.key : "ui-try:" + p.textContent;
+        ta.value = store.get(key) || (p.dataset.old && store.get("ui-try:" + p.dataset.old)) || "";
         ta.oninput = () => store.set(key, ta.value);
         p.append(ta);
+      }
+      for (const f of document.querySelectorAll(".field")) {
+        f.placeholder ||= "このブラウザに保存";
+        f.value = store.get("ui-field:" + f.dataset.key) || "";
+        f.oninput = () => store.set("ui-field:" + f.dataset.key, f.value);
       }
     </script>
   </body>
